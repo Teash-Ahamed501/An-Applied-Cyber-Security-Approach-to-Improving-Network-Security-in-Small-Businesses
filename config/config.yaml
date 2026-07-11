@@ -1,0 +1,34 @@
+network:
+  interface: "auto"
+  capture_duration: 30
+
+ml:
+  model_path: models/model.pkl
+  preprocessor_path: models/preprocessor.pkl
+  feature_columns_path: models/feature_columns.pkl
+  confidence_threshold: 0.92
+
+detection:
+  # Live capture uses heuristics only (avoids ML false positives from bad preprocessor)
+  live_heuristic_only: true
+  alert_cooldown_sec: 120
+
+blocking:
+  enabled: false
+  auto_block_critical: false
+  blocklist_file: blocklist/blocked_ips.txt
+  whitelist_ips: []
+
+dashboard:
+  host: "0.0.0.0"
+  port: 5000
+  refresh_interval: 5
+
+logging:
+  level: INFO
+  file: logs/alerts.log
+
+data:
+  alerts_db: data/alerts.db
+  control_file: data/control.json
+  engine_state_file: data/engine_state.json

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI IDS — Security Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Orbitron:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="bg-mesh"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="scan-line"></div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span class="brand-ring"></span>
+        </div>
+        <div>
+          <h1>AI IDS</h1>
+          <p>Neural Threat Defense</p>
+        </div>
+      </div>
+
+      <div class="status-card" id="engine-status-card">
+        <div class="status-dot" id="status-dot"></div>
+        <div class="status-info">
+          <span class="status-label">Detection Engine</span>
+          <strong id="engine-status-text">Checking...</strong>
+        </div>
+      </div>
+
+      <div class="threat-meter">
+        <div class="threat-meter-header">
+          <span>Threat Level</span>
+          <strong id="threat-level">LOW</strong>
+        </div>
+        <div class="threat-bar"><div class="threat-fill" id="threat-fill"></div></div>
+      </div>
+
+      <div class="control-section">
+        <h3><i class="fa-solid fa-sliders"></i> Controls</h3>
+        <label for="interface-select">Network Interface</label>
+        <select id="interface-select"></select>
+        <div class="btn-group">
+          <button class="btn btn-start" id="btn-start"><i class="fa-solid fa-play"></i> Start</button>
+          <button class="btn btn-stop" id="btn-stop"><i class="fa-solid fa-stop"></i> Stop</button>
+        </div>
+        <button class="btn btn-clear" id="btn-clear"><i class="fa-solid fa-trash-can"></i> Clear Dashboard</button>
+      </div>
+
+      <div class="control-section">
+        <h3><i class="fa-solid fa-ban"></i> Blocked IPs</h3>
+        <ul class="blocked-list" id="blocked-list">
+          <li class="empty-state">No blocked IPs</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-footer">
+        <span><i class="fa-solid fa-rotate"></i> Auto-refresh <strong id="refresh-label">{{ refresh_interval }}s</strong></span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <span class="eyebrow"><i class="fa-solid fa-satellite-dish"></i> LIVE MONITORING</span>
+          <h2>Security Command Center</h2>
+          <p class="subtitle">AI-powered intrusion detection &amp; automated response</p>
+        </div>
+        <div class="topbar-meta">
+          <div class="meta-chip" id="packet-chip">
+            <i class="fa-solid fa-network-wired"></i>
+            <span><strong id="packets-count">0</strong> packets</span>
+          </div>
+          <div class="meta-chip live-chip">
+            <span class="pulse"></span> LIVE
+          </div>
+          <div class="clock" id="clock">--:--:--</div>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card stat-total" style="--i:0">
+          <div class="stat-glow"></div>
+          <div class="stat-icon"><i class="fa-solid fa-bell"></i></div>
+          <div class="stat-body">
+            <span class="stat-label">Total Alerts</span>
+            <span class="stat-value" id="stat-total">0</span>
+          </div>
+        </div>
+        <div class="stat-card stat-critical" style="--i:1">
+          <div class="stat-glow"></div>
+          <div class="stat-icon"><i class="fa-solid fa-skull-crossbones"></i></div>
+          <div class="stat-body">
+            <span class="stat-label">Critical</span>
+            <span class="stat-value" id="stat-critical">0</span>
+          </div>
+        </div>
+        <div class="stat-card stat-high" style="--i:2">
+          <div class="stat-glow"></div>
+          <div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div class="stat-body">
+            <span class="stat-label">High Severity</span>
+            <span class="stat-value" id="stat-high">0</span>
+          </div>
+        </div>
+        <div class="stat-card stat-blocked" style="--i:3">
+          <div class="stat-glow"></div>
+          <div class="stat-icon"><i class="fa-solid fa-shield-virus"></i></div>
+          <div class="stat-body">
+            <span class="stat-label">Blocked IPs</span>
+            <span class="stat-value" id="stat-blocked">0</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="charts-grid">
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-chart-pie"></i> Attack Distribution</h3>
+            <span class="chart-tag">Live</span>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-attacks"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-layer-group"></i> Severity Breakdown</h3>
+            <span class="chart-tag">Live</span>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-severity"></canvas></div>
+        </div>
+        <div class="chart-card chart-wide">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-chart-line"></i> Alert Timeline</h3>
+            <span class="chart-tag">Live</span>
+          </div>
+          <div class="chart-wrap chart-wrap-tall"><canvas id="chart-timeline"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-crosshairs"></i> Top Attack Sources</h3>
+            <span class="chart-tag">Top 10</span>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-sources"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3><i class="fa-solid fa-signal"></i> Confidence Levels</h3>
+            <span class="chart-tag">ML Score</span>
+          </div>
+          <div class="chart-wrap"><canvas id="chart-confidence"></canvas></div>
+        </div>
+      </section>
+
+      <section class="table-section">
+        <div class="table-header">
+          <div>
+            <h3><i class="fa-solid fa-radar"></i> Live Alert Feed</h3>
+            <p class="table-sub">Real-time detections from the neural engine</p>
+          </div>
+          <div class="table-actions">
+            <span class="badge" id="alert-count-badge">0 alerts</span>
+            <button class="btn-icon" id="btn-clear-table" title="Clear all data">
+              <i class="fa-solid fa-eraser"></i>
+            </button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Source IP</th>
+                <th>Destination IP</th>
+                <th>Attack Type</th>
+                <th>Severity</th>
+                <th>Confidence</th>
+                <th>Blocked</th>
+              </tr>
+            </thead>
+            <tbody id="alerts-tbody">
+              <tr><td colspan="7" class="empty-row">
+                <i class="fa-solid fa-shield"></i>
+                <span>No threats detected — system monitoring</span>
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Clear confirmation modal -->
+  <div class="modal-overlay" id="clear-modal">
+    <div class="modal">
+      <div class="modal-icon"><i class="fa-solid fa-trash-can"></i></div>
+      <h3>Clear Dashboard?</h3>
+      <p>This will permanently delete all alerts and unblock all IPs. This cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="modal-cancel">Cancel</button>
+        <button class="btn btn-danger" id="modal-confirm"><i class="fa-solid fa-trash"></i> Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script>
+    window.DASHBOARD_CONFIG = { refreshInterval: {{ refresh_interval }} * 1000 };
+  </script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

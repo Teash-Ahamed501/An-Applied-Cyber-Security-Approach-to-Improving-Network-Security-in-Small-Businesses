@@ -1,0 +1,32 @@
+2026-07-11 02:26:49 | INFO     | ids.main | Detection engine started.
+2026-07-11 02:28:46 | INFO     | ids.main | Stop command received from dashboard.
+2026-07-11 02:28:46 | INFO     | ids.main | Detection engine stopped gracefully.
+2026-07-11 02:32:48 | INFO     | ids.main | Detection engine started.
+2026-07-11 02:34:04 | INFO     | ids.main | Stop command received from dashboard.
+2026-07-11 02:34:04 | INFO     | ids.main | Detection engine stopped gracefully.
+2026-07-11 16:12:14 | INFO     | ids.main | Detection engine started.
+2026-07-11 16:13:06 | INFO     | ids.main | Shutdown signal received (2).
+2026-07-11 16:13:07 | INFO     | ids.main | Detection engine stopped gracefully.
+2026-07-11 17:24:51 | INFO     | ids.main | Detection engine started.
+2026-07-11 17:28:57 | INFO     | ids.main | Shutdown signal received (2).
+2026-07-11 17:28:58 | INFO     | ids.main | Detection engine stopped gracefully.
+2026-07-11 17:29:11 | INFO     | ids.main | Detection engine started.
+2026-07-11 17:34:02 | INFO     | ids.main | Detection engine started.
+2026-07-11 17:42:13 | INFO     | ids.main | Detection engine started.
+2026-07-11 17:43:06 | INFO     | ids.main | Stop command received from dashboard.
+2026-07-11 17:43:06 | INFO     | ids.main | Detection engine stopped gracefully.
+2026-07-11 18:00:10 | INFO     | ids.main | Detection engine started.
+2026-07-11 18:02:15 | INFO     | ids.main | Detection engine started.
+2026-07-11 18:54:30 | INFO     | ids.main | Detection engine started.
+2026-07-11 19:18:21 | INFO     | ids.main | Detection engine started.
+2026-07-11 19:30:02 | INFO     | ids.main | Shutdown signal received (2).
+2026-07-11 19:30:05 | INFO     | ids.main | Detection engine stopped gracefully.
+2026-07-11 19:31:29 | INFO     | ids.main | Detection engine started.
+2026-07-11 19:36:38 | INFO     | ids.main | Shutdown signal received (2).
+2026-07-11 19:36:40 | INFO     | ids.main | Detection engine stopped gracefully.
+2026-07-11 19:37:33 | INFO     | ids.main | Live IDS mode: heuristic-only=True | ML alerts=False | blocking=False | Use scripts/simulate_attacks.py --with-blocking to test attacks.
+2026-07-11 19:37:33 | INFO     | ids.main | Detection engine started.
+2026-07-11 19:39:13 | INFO     | ids.main | Stop command received from dashboard.
+2026-07-11 19:39:13 | INFO     | ids.main | Detection engine stopped gracefully.
+2026-07-11 20:07:58 | INFO     | ids.main | Live IDS mode: heuristic-only=True | ML alerts=False | blocking=False | Use scripts/simulate_attacks.py --with-blocking to test attacks.
+2026-07-11 20:07:58 | INFO     | ids.main | Detection engine started.
